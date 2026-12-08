@@ -30,6 +30,7 @@ interface AppCtx {
   removeFile: (i: number) => void;
   send: (text: string, tool: ToolId | null) => boolean; // false: not sent (sign in first), keep the text
   draftTick: number; // changes when a question kept for sign-in was sent: the Ask Bar clears its text
+  prefill: { text: string; n: number } | null; // text for the Ask Bar, e.g. the words the OCR tool read
   stop: () => void;
   regenerate: (chatId: string, assistantId: string) => void;
   startNew: (caseId?: string | null) => void;
@@ -92,6 +93,7 @@ function Shell() {
   // what to do once the lawyer has signed in: send the question they typed, or retry an answer whose login expired
   const pending = useRef<null | { kind: "ask"; text: string; tool: ToolId | null } | { kind: "retry"; chatId: string; assistantId: string }>(null);
   const [draftTick, setDraftTick] = useState(0);
+  const [prefill, setPrefill] = useState<{ text: string; n: number } | null>(null);
   const guestsRefused = useRef(false);
   const signedIn = !DEMO && s.auth?.type === "user";
 
@@ -267,6 +269,16 @@ function Shell() {
           res = await askRAG(payload, sendFiles, c.signal, fresh.access_token);
         }
         freshIds.add(assistantId);
+        // the OCR tool with no question: the words it read also go into the Ask Bar, to edit and ask about
+        if (tool === "ocr" && !question && !res.not_found) {
+          const words = res.answer
+            .split("\n")
+            .filter((l) => !/^\[[^\]]+\]$/.test(l.trim())) // the "[file name]" line before each file
+            .join("\n")
+            .replace(/\[\[([^\]]+)\]\]/g, "$1") // words the OCR was unsure of are marked [[...]]
+            .trim();
+          if (words && !words.startsWith("لم أجد نصًا في الملف")) setPrefill({ text: words, n: Date.now() });
+        }
         set((d) => {
           const m = chatOf(d, chatId)?.messages.find((x) => x.id === assistantId);
           if (!m) return;
@@ -551,7 +563,7 @@ function Shell() {
   }, [addFiles]);
 
   const value: AppCtx = {
-    busy, files, addFiles, removeFile, send, draftTick, stop, regenerate, startNew, openChat,
+    busy, files, addFiles, removeFile, send, draftTick, prefill, stop, regenerate, startNew, openChat,
     dialog, open: setDialog, showSource: setSource, toggleSide, mobileOpen, setMobileOpen,
     deleteChat, deleteCase, deleteFile, download, wipe, logout, account, freshIds,
   };
