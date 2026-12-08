@@ -1,0 +1,397 @@
+{
+ "note": "Rebuilt from the printed cell outputs of the Kaggle run (notebook8f34afa7ce). The original generation_results.json was lost when the Kaggle session stopped. answer, expected, correct and seconds are as printed. sources and check were recomputed with the same rag.py and moj_articles.jsonl and match the printed check. reasoning is only the first 400 characters that the notebook printed.",
+ "model": "Qwen3.8-27B-UD-Q4_K_M.gguf, llama.cpp, thinking on, reasoning_effort low",
+ "results": [
+  {
+   "question": "كم مدة الاستئناف على حكم المحكمة التجارية؟",
+   "answer": "مدة الاستئناف على الأحكام الصادرة من المحكمة التجارية:\n\n- **ثلاثون يومًا** من التاريخ المحدد لتسليم صورة نسخة الحكم. [نظام المحاكم التجارية، المادة 79]\n- **عشرة أيام** من التاريخ المحدد لتسليم صورة نسخة الحكم، وذلك في حالتي:\n  - الأحكام الصادرة في الاختصاص.\n  - الأحكام الصادرة في الدعاوى المستعجلة. [نظام المحاكم التجارية، المادة 79]",
+   "sources": [
+    "نظام المحاكم التجارية، المادة 79",
+    "اللائحة التنفيذية لنظام المحاكم التجارية، المادة 34",
+    "نظام الإجراءات الجزائية، المادة 192",
+    "اللائحة التنفيذية لنظام المحاكم التجارية، المادة 200",
+    "اللائحة التنفيذية لنظام المحاكم التجارية، المادة 213",
+    "اللائحة التنفيذية لنظام المحاكم التجارية، المادة 208",
+    "نظام المحاكم التجارية، المادة 3",
+    "اللائحة التنفيذية لنظام المحاكم التجارية، المادة 217"
+   ],
+   "check": {
+    "not_found": false,
+    "citations": [
+     {
+      "law": "نظام المحاكم التجارية",
+      "article": "79",
+      "found": true,
+      "problem": null
+     },
+     {
+      "law": "نظام المحاكم التجارية",
+      "article": "79",
+      "found": true,
+      "problem": null
+     }
+    ],
+    "quotes": [],
+    "problems": [],
+    "ok": true
+   },
+   "expected": "نظام المحاكم التجارية، المادة 79",
+   "correct": true,
+   "seconds": 19.1,
+   "reasoning": "The user is asking about the duration for appealing a commercial court judgment. Let me look at the provided materials.\n\nFrom [نظام المحاكم التجارية، المادة 79]:\n- Paragraph 1: The period for appealing judgments is (thirty) days from the date specified for delivery of a copy of the judgment.\n- Paragraph 2: The period for appealing judgments issued regarding jurisdiction and judgments issued in urg",
+   "reasoning_truncated": true
+  },
+  {
+   "question": "متى ترفع دعوى بطلان حكم التحكيم؟",
+   "answer": "**من حيث المدة:**\nتُرفع خلال الستين يوماً التالية لتاريخ إبلاغ ذلك الطرف بالحكم.\n[نظام التحكيم، المادة 51]\n\n**من حيث الأحوال:**\nلا تُقبل إلا في الأحوال الآتية:\n- عدم وجود اتفاق تحكيم أو بطلانه أو سقوطه.\n- عجز أو نقصان أهلية أحد الطرفين وقت الإبرام.\n- تعذر تقديم دفاع أحد الطرفين بسبب عدم إبلاغه صحيحاً.\n- استبعاد الحكم تطبيق القواعد التي اتفق عليها الطرفان.\n- تشكيل الهيئة أو تعيين المحكمين على وجه مخالف.\n- فصل الحكم في مسائل لا يشملها اتفاق التحكيم.\n- عدم مراعاة الشروط الواجب توافرها في الحكم أو استناده على إجراءات باطلة.\n[نظام التحكيم، المادة 50]\n\nكما تقضي المحكمة من تلقاء نفسها بالبطلان إذا تضمن الحكم ما يخالف الشريعة الإسلامية أو النظام العام، أو موضوع النزاع من المسائل التي لا يجوز التحكيم فيها.\n[نظام التحكيم، المادة 50]",
+   "sources": [
+    "نظام التحكيم، المادة 51",
+    "نظام التحكيم، المادة 49",
+    "اللائحة التنفيذية لنظام التحكيم، المادة 18",
+    "نظام التكاليف القضائية، المادة 5",
+    "نظام التحكيم، المادة 50",
+    "نظام التحكيم، المادة 54",
+    "نظام التحكيم، المادة 21",
+    "نظام التحكيم، المادة 8"
+   ],
+   "check": {
+    "not_found": false,
+    "citations": [
+     {
+      "law": "نظام التحكيم",
+      "article": "51",
+      "found": true,
+      "problem": null
+     },
+     {
+      "law": "نظام التحكيم",
+      "article": "50",
+      "found": true,
+      "problem": null
+     },
+     {
+      "law": "نظام التحكيم",
+      "article": "50",
+      "found": true,
+      "problem": null
+     }
+    ],
+    "quotes": [],
+    "problems": [],
+    "ok": true
+   },
+   "expected": "نظام التحكيم، المادة 51",
+   "correct": true,
+   "seconds": 32.8,
+   "reasoning": "The user is asking \"When is the annulment action for an arbitration award filed?\" (متى ترفع دعوى بطلان حكم التحكيم؟)\n\nThis question can be interpreted in two ways:\n1. When is the time limit for filing the annulment action? (المدد الزمنية)\n2. In what cases can the annulment action be filed? (الأحوال)\n\nI'll cover both aspects based on the provided articles.\n\nFrom المادة 51: The action is filed by ei",
+   "reasoning_truncated": true
+  },
+  {
+   "question": "هل أقدر أثبت عقد قيمته مائتين ألف ريال بشهادة الشهود؟",
+   "answer": "لا، لا تقدر تثبته بشهادة الشهود.\n\nلأن المادة 66 من نظام الإثبات تنص على: «يجب أن يثبت بالكتابة كل تصرف تزيد قيمته على (مائة ألف ريال أو ما يعادلها) أو كان غير محدد القيمة» [نظام الإثبات، المادة 66]\n\nوتنص الفقرة الثانية: «لا تقبل شهادة الشهود في إثبات وجود أو انقضاء التصرفات الواردة في الفقرة (١) من هذه المادة، ما لم يوجد اتفاق أو نص يقضي بغير ذلك» [نظام الإثبات، المادة 66]\n\nإذن: العقد قيمته 200,000 ريال (تزيد عن 100,000) → يجب إثباته بالكتابة، ولا تُقبل شهادة الشهود فيه إلا إذا كان هناك اتفاق أو نص يقضي بغير ذلك.",
+   "sources": [
+    "نظام الإثبات، المادة 66",
+    "الأدلة الإجرائية لنظام الإثبات، المادة 69",
+    "نظام الإثبات، المادة 67",
+    "نظام الإثبات، المادة 72",
+    "نظام الإفلاس، المادة 207",
+    "اللائحة التنفيذية لنظام التكاليف القضائية، المادة 2",
+    "اللائحة التنفيذية لنظام المحاكم التجارية، المادة 31",
+    "الأدلة الإجرائية لنظام الإثبات، المادة 82"
+   ],
+   "check": {
+    "not_found": false,
+    "citations": [
+     {
+      "law": "نظام الإثبات",
+      "article": "66",
+      "found": true,
+      "problem": null
+     },
+     {
+      "law": "نظام الإثبات",
+      "article": "66",
+      "found": true,
+      "problem": null
+     }
+    ],
+    "quotes": [
+     {
+      "quote": "يجب أن يثبت بالكتابة كل تصرف تزيد قيمته على (مائة ألف ريال أو ما يعادلها) أو كان غير محدد القيمة",
+      "match": "مطابق"
+     },
+     {
+      "quote": "لا تقبل شهادة الشهود في إثبات وجود أو انقضاء التصرفات الواردة في الفقرة (١) من هذه المادة، ما لم يوجد اتفاق أو نص يقضي بغير ذلك",
+      "match": "مطابق"
+     }
+    ],
+    "problems": [],
+    "ok": true
+   },
+   "expected": "نظام الإثبات، المادة 66",
+   "correct": true,
+   "seconds": 36.9,
+   "reasoning": "The user is asking whether they can prove a contract worth 200,000 riyals by witness testimony.\n\nLet me look at the provided materials:\n\n1. [نظام الإثبات، المادة 66] - Paragraph 1: \"يجب أن يثبت بالكتابة كل تصرف تزيد قيمته على (مائة ألف ريال أو ما يعادلها) أو كان غير محدد القيمة.\"\nThis means any transaction exceeding 100,000 riyals must be proven by writing.\n\nParagraph 2: \"لا تقبل شهادة الشهود في إ",
+   "reasoning_truncated": true
+  },
+  {
+   "question": "وش حقوق الزوجين على بعض؟",
+   "answer": "حقوق الزوجين على بعض هي:\n\n1. حسن المعاشرة بينهما بالمعروف، وتبادل الاحترام بما يؤدي للمودة والرحمة بينهما.\n2. عدم إضرار أحدهما بالآخر مادياً أو معنوياً.\n3. عدم امتناع أحد الزوجين عن المعاشرة الزوجية أو الإنجاب إلا بموافقة الطرف الآخر.\n4. السكن في بيت الزوجية، بمبيت الزوج فيه وبقاء الزوجة معه.\n5. المحافظة على مصلحة الأسرة، ورعاية الأولاد وحسن تربيتهم.\n\nوعلى الزوج: النفقة بالمعروف، والعدل بين الزوجات في القسم والنفقة الواجبة.\nوعلى الزوجة: الطاعة بالمعروف، وإرضاع أولادهما ما لم يكن هناك مانع.\n\n[نظام الأحوال الشخصية، المادة 42]",
+   "sources": [
+    "نظام الأحوال الشخصية، المادة 95",
+    "نظام الأحوال الشخصية، المادة 42",
+    "نظام الأحوال الشخصية، المادة 105",
+    "نظام الأحوال الشخصية، المادة 55",
+    "لائحة نظام الأحوال الشخصية، المادة 26",
+    "لائحة نظام الأحوال الشخصية، المادة 28",
+    "نظام الأحوال الشخصية، المادة 210",
+    "نظام الأحوال الشخصية، المادة 112"
+   ],
+   "check": {
+    "not_found": false,
+    "citations": [
+     {
+      "law": "نظام الأحوال الشخصية",
+      "article": "42",
+      "found": true,
+      "problem": null
+     }
+    ],
+    "quotes": [],
+    "problems": [],
+    "ok": true
+   },
+   "expected": "نظام الأحوال الشخصية، المادة 42",
+   "correct": true,
+   "seconds": 19.1,
+   "reasoning": "The user is asking about the rights of spouses over each other. This is directly answered by Article 42 of the Personal Status Law. Let me provide a concise answer based on that article.",
+   "reasoning_truncated": true
+  },
+  {
+   "question": "إذا كان عمر المحضون سنة ولم يطلب الحضانة أحد، من تلزمه الحضانة؟",
+   "answer": "تلزم بها **الأم** إن وجدت، وإلا أُلزم بها **الأب**.\n\n[نظام الأحوال الشخصية، المادة 131]",
+   "sources": [
+    "نظام الأحوال الشخصية، المادة 131",
+    "نظام الأحوال الشخصية، المادة 135",
+    "نظام الأحوال الشخصية، المادة 134",
+    "نظام الأحوال الشخصية، المادة 128",
+    "نظام الأحوال الشخصية، المادة 132",
+    "نظام الأحوال الشخصية، المادة 126",
+    "نظام الأحوال الشخصية، المادة 129",
+    "نظام الأحوال الشخصية، المادة 133"
+   ],
+   "check": {
+    "not_found": false,
+    "citations": [
+     {
+      "law": "نظام الأحوال الشخصية",
+      "article": "131",
+      "found": true,
+      "problem": null
+     }
+    ],
+    "quotes": [],
+    "problems": [],
+    "ok": true
+   },
+   "expected": "نظام الأحوال الشخصية، المادة 131",
+   "correct": true,
+   "seconds": 15.1,
+   "reasoning": "The question asks: if the child is one year old and no one has requested custody, who is obligated to have custody?\n\nFrom the provided materials, Article 131 of the Personal Status System states:\n١- إذا كان سن المحضون لا يتجاوز العامين ولم يطلب الحضانة أحد مستحقيها، فتلزم بها الأم إن وجدت وإلا ألزم بها الأب.\n\nSince the child is one year old (under two), and no one requested custody, the mother is ",
+   "reasoning_truncated": true
+  },
+  {
+   "question": "موكلي خالد العتيبي يسأل: متى يسقط الحق في الحضانة؟",
+   "answer": "يسقط الحق في الحضانة في الحالات التالية:\n\n١- إذا تخلف أحد الشروط المذكورة في المادتين (الخامسة والعشرين بعد المائة) و(السادسة والعشرين بعد المائة) من نظام الأحوال الشخصية.\n\n٢- إذا انتقل الحاضن إلى مكان بقصد الإقامة تفوت به مصلحة المحضون.\n\n٣- إذا سكت مستحق الحضانة عن المطالبة بها مدة تزيد على (سنة) من غير عذر؛ ما لم تقتض مصلحة المحضون خلاف ذلك.\n\n[نظام الأحوال الشخصية، المادة 128]",
+   "sources": [
+    "نظام الأحوال الشخصية، المادة 128",
+    "نظام الأحوال الشخصية، المادة 133",
+    "نظام المعاملات المدنية، المادة 78",
+    "اللائحة التنفيذية لنظام المحاكم التجارية، المادة 33",
+    "نظام المعاملات المدنية، المادة 305",
+    "نظام المرافعات الشرعية، المادة 66",
+    "اللوائح التنفيذية لنظام المرافعات الشرعية، المادة 3/165",
+    "نظام الأحوال الشخصية، المادة 131"
+   ],
+   "check": {
+    "not_found": false,
+    "citations": [
+     {
+      "law": "نظام الأحوال الشخصية",
+      "article": "128",
+      "found": true,
+      "problem": null
+     }
+    ],
+    "quotes": [],
+    "problems": [],
+    "ok": true
+   },
+   "expected": "نظام الأحوال الشخصية، المادة 128",
+   "correct": true,
+   "seconds": 23.7,
+   "reasoning": "The user is asking about when the right to custody (الحضانة) is extinguished (يسقط). Let me look at the provided materials.\n\nThe relevant article is [نظام الأحوال الشخصية، المادة 128] which clearly states the cases where the right to custody is extinguished:\n\n1. If one of the conditions mentioned in articles 125 and 126 is not met.\n2. If the custodian moves to a place for the purpose of residence ",
+   "reasoning_truncated": true
+  },
+  {
+   "question": "بعد كم سنة لا تسمع دعوى التعويض عن الفعل الضار؟",
+   "answer": "لا تُسمع دعوى التعويض عن الفعل الضار بانقضاء **(ثلاث) سنوات** من تاريخ علم المتضرر بوقوع الضرر وبالمسؤول عنه. وفي جميع الأحوال لا تُسمع بانقضاء **(عشر) سنوات** من تاريخ وقوع الضرر.\n\n[نظام المعاملات المدنية، المادة 143]",
+   "sources": [
+    "نظام المعاملات المدنية، المادة 143",
+    "نظام المعاملات المدنية، المادة 140",
+    "نظام المعاملات المدنية، المادة 122",
+    "نظام المعاملات المدنية، المادة 127",
+    "نظام المعاملات المدنية، المادة 121",
+    "نظام المعاملات المدنية، المادة 173",
+    "نظام المعاملات المدنية، المادة 139",
+    "نظام المعاملات المدنية، المادة 137"
+   ],
+   "check": {
+    "not_found": false,
+    "citations": [
+     {
+      "law": "نظام المعاملات المدنية",
+      "article": "143",
+      "found": true,
+      "problem": null
+     }
+    ],
+    "quotes": [],
+    "problems": [],
+    "ok": true
+   },
+   "expected": "نظام المعاملات المدنية، المادة 143",
+   "correct": true,
+   "seconds": 22.7,
+   "reasoning": "The user is asking about the limitation period for a compensation claim arising from a tortious act (الفعل الضار).\n\nLooking at the provided materials, Article 143 of the Civil Transactions Law (نظام المعاملات المدنية) directly answers this question:\n\n1- The compensation claim arising from a tortious act is not heard after the expiration of (three) years from the date the injured party became aware",
+   "reasoning_truncated": true
+  },
+  {
+   "question": "ما هي السندات التنفيذية؟",
+   "answer": "السندات التنفيذية هي:\n\n- الأحكام والأوامر والقرارات النهائية، والأحكام المشمولة بالنفاذ المعجّل؛ الصادرة من محاكم المملكة. [نظام التنفيذ ١٤٤٧هـ، المادة 7]\n- أحكام المحكّمين وفقًا للنصوص النظامية ذات الصلة. [نظام التنفيذ ١٤٤٧هـ، المادة 7]\n- اتفاقات التسوية ووثائق الصلح الموثّقة وفقًا لنظام التوثيق، أو التي تصدرها الجهات المخولة بذلك نظامًا. [نظام التنفيذ ١٤٤٧هـ، المادة 7]\n- الكمبيالات والسندات لأمر متى كانت مسجلة في المنصات الإلكترونية الوطنية. [نظام التنفيذ ١٤٤٧هـ، المادة 7]\n- الشيكات. [نظام التنفيذ ١٤٤٧هـ، المادة 7]\n- العقود والإقرارات الموثقة وفقًا لنظام التوثيق. [نظام التنفيذ ١٤٤٧هـ، المادة 7]\n- الأحكام والأوامر القضائية، وأحكام المحكمين، واتفاقات التسوية، والمحررات الموثقة؛ الصادرة من دولة أجنبية وفق ما قضت به المادة (التاسعة) من النظام. [نظام التنفيذ ١٤٤٧هـ، المادة 7]\n- العقود والمحررات التي لها حكم السندات التنفيذية بموجب نظام أو قرار صادر من مجلس الوزراء. [نظام التنفيذ ١٤٤٧هـ، المادة 7]",
+   "sources": [
+    "نظام التنفيذ ١٤٤٧هـ، المادة 7",
+    "اللائحة التنفيذية لنظام المحاماة، المادة 5/7",
+    "اللائحة التنفيذية لنظام التسجيل العيني للعقار، المادة 2/37",
+    "اللائحة التنفيذية لنظام التسجيل العيني للعقار، المادة 1/37",
+    "اللائحة التنفيذية لنظام المحاماة، المادة 1/25",
+    "اللائحة التنفيذية لنظام التنفيذ ١٤٤٨هـ، المادة 6",
+    "اللائحة التنفيذية لنظام المحاماة، المادة 2/28",
+    "نظام التنفيذ ١٤٤٧هـ، المادة 8"
+   ],
+   "check": {
+    "not_found": false,
+    "citations": [
+     {
+      "law": "نظام التنفيذ ١٤٤٧هـ",
+      "article": "7",
+      "found": true,
+      "problem": null
+     },
+     {
+      "law": "نظام التنفيذ ١٤٤٧هـ",
+      "article": "7",
+      "found": true,
+      "problem": null
+     },
+     {
+      "law": "نظام التنفيذ ١٤٤٧هـ",
+      "article": "7",
+      "found": true,
+      "problem": null
+     },
+     {
+      "law": "نظام التنفيذ ١٤٤٧هـ",
+      "article": "7",
+      "found": true,
+      "problem": null
+     },
+     {
+      "law": "نظام التنفيذ ١٤٤٧هـ",
+      "article": "7",
+      "found": true,
+      "problem": null
+     },
+     {
+      "law": "نظام التنفيذ ١٤٤٧هـ",
+      "article": "7",
+      "found": true,
+      "problem": null
+     },
+     {
+      "law": "نظام التنفيذ ١٤٤٧هـ",
+      "article": "7",
+      "found": true,
+      "problem": null
+     },
+     {
+      "law": "نظام التنفيذ ١٤٤٧هـ",
+      "article": "7",
+      "found": true,
+      "problem": null
+     }
+    ],
+    "quotes": [],
+    "problems": [],
+    "ok": true
+   },
+   "expected": "نظام التنفيذ ١٤٤٧هـ، المادة 7",
+   "correct": true,
+   "seconds": 35.3,
+   "reasoning": "The user is asking \"What are executive documents (السندات التنفيذية)?\" based on the provided materials.\n\nLooking at the materials, the most relevant one is [نظام التنفيذ ١٤٤٧هـ، المادة 7] which lists the executive documents.\n\nLet me compile the answer from that material.",
+   "reasoning_truncated": true
+  },
+  {
+   "question": "كم غرامة قطع الإشارة الحمراء في نظام المرور؟",
+   "answer": "ما لقيت مصدر في المواد المتاحة",
+   "sources": [
+    "نظام المعاملات المدنية، المادة 702",
+    "نظام المعاملات المدنية، المادة 703",
+    "اللائحة التنفيذية لنظام المحاماة، المادة 2/13",
+    "اللوائح التنفيذية لنظام المرافعات الشرعية، المادة 8/31",
+    "نظام الإثبات، المادة 43",
+    "نظام المعاملات المدنية، المادة 288",
+    "نظام الإجراءات الجزائية، المادة 217",
+    "اللائحة التنفيذية لنظام تملك غير السعوديين للعقار، المادة ملحق"
+   ],
+   "check": {
+    "not_found": true,
+    "citations": [],
+    "quotes": [],
+    "problems": [],
+    "ok": true
+   },
+   "expected": "ما لقيت",
+   "correct": true,
+   "seconds": 28.1,
+   "reasoning": "The user is asking about the fine for running a red light in the traffic system (نظام المرور). Let me check the provided materials to see if any of them contain information about traffic fines or red light violations.\n\nLooking at the materials:\n1. نظام المعاملات المدنية، المادة 702 - about right of way/passage\n2. نظام المعاملات المدنية، المادة 703 - about right of passage through adjacent property",
+   "reasoning_truncated": true
+  },
+  {
+   "question": "كم مدة الاستئناف في القضايا العمالية؟",
+   "answer": "ما لقيت مصدر في المواد المتاحة",
+   "sources": [
+    "نظام القضاء، المادة 16",
+    "القواعد المنظمة لإجراءات قضايا الإفلاس في المحاكم التجارية، المادة 16",
+    "اللائحة التنفيذية لإجراءات الاستئناف، المادة 21",
+    "نظام المحاكم التجارية، المادة 79",
+    "آلية العمل التنفيذية لنظام القضاء ونظام ديوان المظالم، المادة 7",
+    "نظام المرافعات الشرعية، المادة 44",
+    "اللائحة التنفيذية لنظام المحاكم التجارية، المادة 217",
+    "اللائحة التنفيذية لإجراءات الاستئناف، المادة 31"
+   ],
+   "check": {
+    "not_found": true,
+    "citations": [],
+    "quotes": [],
+    "problems": [],
+    "ok": true
+   },
+   "expected": "ما لقيت",
+   "correct": true,
+   "seconds": 33.7,
+   "reasoning": "The user is asking about the appeal period (مدة الاستئناف) in labor cases (القضايا العمالية).\n\nLet me look through the provided materials:\n\n1. [نظام القضاء، المادة 16] - Talks about the chambers of appellate courts, including labor chambers. Doesn't mention appeal period.\n\n2. [القواعد المنظمة لإجراءات قضايا الإفلاس في المحاكم التجارية، المادة 16] - About bankruptcy cases. Not relevant.\n\n3. [اللائح",
+   "reasoning_truncated": true
+  }
+ ]
+}
