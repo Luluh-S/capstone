@@ -75,7 +75,13 @@ From `frontend/`:
 $env:NEXT_PUBLIC_RAG_URL = 'https://muin-api-luluh.azurewebsites.net'
 npm run build
 az storage blob upload-batch --account-name muinweb -d '$web' -s out --overwrite --auth-mode key
+az storage blob upload-batch --account-name muinweb -d '$web' -s out --pattern '*.html' --overwrite --auth-mode key --content-cache-control 'no-cache'
+az storage blob upload-batch --account-name muinweb -d '$web' -s out --pattern '*.txt' --overwrite --auth-mode key --content-cache-control 'no-cache'
 ```
+
+The last two lines upload the pages again with `Cache-Control: no-cache`, so browsers check for a new version on
+every visit instead of showing an old copy after an update. The files under `_next/static/` get new names on every
+build, so they can stay cached.
 
 ## Supabase
 
