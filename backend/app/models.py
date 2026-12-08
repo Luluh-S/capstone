@@ -67,36 +67,6 @@ def _space():
     return _state["space"]
 
 
-DARK = 110   # median grey level (0 black - 255 white) under which an image counts as light text on a dark page
-
-
-def flip_if_dark(data, name=""):
-    """The OCR model reads dark text on a light page. A dark image (a dark-mode screenshot: white text on a dark
-    or coloured background) is turned to grey and its colours flipped first; every other file is left as it is."""
-    if ocr.kind_of(data, name) != "image":
-        return data
-    import io
-    from PIL import Image, ImageOps
-    try:
-        grey = ImageOps.grayscale(Image.open(io.BytesIO(data)))
-        counts, seen = grey.histogram(), 0
-        for level, n in enumerate(counts):
-            seen += n
-            if seen * 2 >= grey.width * grey.height:
-                break
-        if level >= DARK:
-            return data
-        out = io.BytesIO()
-        ImageOps.invert(grey).save(out, "PNG")
-        return out.getvalue()
-    except Exception:  # not an image PIL can open: let the OCR say so
-        return data
-
-
-def local_ocr(data, name=""):
-    return ocr.extract_text(flip_if_dark(data, name), name)
-
-
 def remote_ocr(data, name=""):
     """Scans and PDFs go to the OCR Space (ZeroGPU); Word and txt are read here."""
     if ocr.kind_of(data, name) not in ("image", "pdf"):
@@ -104,7 +74,6 @@ def remote_ocr(data, name=""):
     import os
     import tempfile
     from gradio_client import handle_file
-    data = flip_if_dark(data, name)
     suffix = os.path.splitext(name or "")[1] or (".pdf" if data[:4] == b"%PDF" else ".png")
     with tempfile.TemporaryDirectory() as tmp:
         path = os.path.join(tmp, "scan" + suffix)
@@ -125,7 +94,7 @@ def get_ocr():
     """fn(file_bytes, file_name) -> text. Text PDFs and Word files work even without Kraken."""
     if _state["ocr"]:
         return _state["ocr"]
-    return remote_ocr if config.OCR_URL else local_ocr
+    return remote_ocr if config.OCR_URL else ocr.extract_text
 
 
 def status():
