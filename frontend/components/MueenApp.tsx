@@ -5,7 +5,7 @@ import { UIProvider, useUI } from "./ui";
 import { Sprite } from "./Icons";
 import type { Chat, FileMeta, Message, Source, State, ToolId } from "@/lib/types";
 import { askRAG, refreshSession, signOut, sync, tokenUser, ApiError, DEMO, type ServerChat, type ServerCase } from "@/lib/api";
-import { putBlob, getBlob, delBlob, clearBlobs, kind, MAX_FILE } from "@/lib/files";
+import { putBlob, getBlob, delBlob, clearBlobs, MAX_FILE } from "@/lib/files";
 import Sidebar from "./Sidebar";
 import Stage from "./Stage";
 import { SourceDrawer } from "./SourceDrawer";

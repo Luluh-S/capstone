@@ -177,7 +177,6 @@ def setup(engine, monkeypatch):
     # the tests use fakes, never the real models: whatever backend/.env says, Kraken and deep.sa are off here
     monkeypatch.setattr(main.config, "KRAKEN_MODEL", "")
     monkeypatch.setattr(main.config, "DEEPSA_API_KEY", "")
-    monkeypatch.setattr(main.config, "MODEL_URL", "")
     monkeypatch.setattr(main.config, "ALLOW_GUESTS", False)
     db = FakeSupabase()
     main.app.dependency_overrides[main.get_db] = lambda: db

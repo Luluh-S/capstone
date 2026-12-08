@@ -499,7 +499,7 @@ def masked_turns(turns, parties, mapping):
 def run_answer(question, parties, history=(), documents=""):
     """Mask, search, ask Qwen, unmask. Only masked text leaves the server."""
     engine = models.get_engine()
-    generate = models.get_generate(parties)
+    generate = models.get_generate()
     masked_question, mapping = mask(question, parties=parties)
     if find_leaks([{"content": masked_question}], parties):
         raise LeakError("not sent: the question still has a party name. Remove it or add it to the case parties.")

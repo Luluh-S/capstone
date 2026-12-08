@@ -1,13 +1,11 @@
-"""Muin's search and answer, ported from the RAG notebook (version_standardRag) to run on a server.
+"""Search and answer, the same steps as our RAG notebook (version_standardRag).
 
-Search = BM25 + alEmbedding (deep.sa), the setup chosen in the evaluation, plus the notebook's
-exact article lookup ("المادة 77 من نظام العمل") and the search inside a law named in the question,
-all merged with Reciprocal Rank Fusion. The LFM embedder and the reranker need a GPU, so they are not here.
-Answers: Qwen on deep.sa with the notebook's prompt.
+Search: BM25 + alEmbedding, merged with Reciprocal Rank Fusion. An exact article request
+("المادة 77 من نظام العمل") always comes first, and a law named in the question is also searched on its own.
+Answers come from Qwen on deep.sa.
 
-The article vectors are saved next to the data (data/deepsa_embeddings.npy + _keys.json, the same files
-the notebook writes in o/rag on Drive). Chunks without a vector are found by BM25 only until
-`python -m app.build_index` embeds them.
+The article vectors live in data/ (deepsa_embeddings.npy + deepsa_embeddings_keys.json).
+Run `python -m app.build_index` after the laws change; until then new articles are found by BM25 only.
 """
 import hashlib
 import json
@@ -18,9 +16,6 @@ import threading
 import numpy as np
 import pandas as pd
 from rank_bm25 import BM25Okapi
-
-from muin_tools.citations import is_canceled
-from muin_tools.rag import article_text
 
 from . import config, deepsa
 
@@ -181,10 +176,21 @@ def clean(value):
     return '' if value is None or (isinstance(value, float) and np.isnan(value)) else str(value).strip()
 
 
+def is_canceled(status):
+    word = normalize(status).lower()
+    return word in CANCELED or word.startswith('ملغ') or word.startswith('لاغ')
+
+
+def article_text(text, amendments):
+    """The article with its amendments under [تعديلات] (BOE keeps them apart from the original text)."""
+    notes = [n.strip() for n in amendments or [] if n.strip() and n.strip()[:40] not in text]
+    return text + ('\n[تعديلات]\n' + '\n'.join(notes) if notes else '')
+
+
 def boe_row(r):
     # boe_clean.jsonl (notebook) has status; laws_boe*.jsonl has article_state and the amendments apart
     status = clean(r.get('status')) or clean(r.get('article_state'))
-    text = article_text({'text': clean(r.get('text')), 'amendments': r.get('amendments') or []})
+    text = article_text(clean(r.get('text')), r.get('amendments'))
     return {'source': 'BOE', 'id': clean(r.get('id')), 'law': clean(r.get('law')), 'article': clean(r.get('article')),
             'text': text, 'status': status, 'url': clean(r.get('url')), 'law_status': clean(r.get('law_status'))}
 
@@ -205,8 +211,7 @@ def load_articles(boe_path, moj_path):
     moj = [a for a in moj if (normalize(a['law']), normalize(a['article'])) not in in_boe]   # BOE wins
     rows = [a for a in boe + moj if a['text'] and a['law']]
     for a in rows:
-        a['canceled'] = a['status'] in CANCELED or is_canceled(a['status']) or (
-            bool(a['law_status']) and is_canceled(a['law_status']))
+        a['canceled'] = is_canceled(a['status']) or is_canceled(a['law_status'])
     return rows
 
 

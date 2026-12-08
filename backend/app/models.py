@@ -10,8 +10,6 @@ Tests (or another setup) can plug their own:
 """
 import threading
 
-from muin_tools.remote import make_remote_generate
-
 from . import config, deepsa, ocr
 
 _lock = threading.Lock()
@@ -51,17 +49,13 @@ def get_engine():
     return _state["engine"]
 
 
-def get_generate(parties=None):
+def get_generate():
     """generate(messages, max_tokens) -> text, for masked messages only."""
     if _state["generate"] is not None:
         return _state["generate"]
     if deepsa.ready():
         return lambda messages, max_tokens=1500: deepsa.chat(messages, max_tokens)
-    if config.MODEL_URL and config.MODEL_KEY:
-        # muin_tools' llama-server client; it also refuses to send a question that still has a name or number
-        remote = make_remote_generate(config.MODEL_URL, config.MODEL_KEY, parties=parties)
-        return lambda messages, max_tokens=1500: remote(messages)
-    raise NotReady("answer model not ready: set DEEPSA_API_KEY (or MUIN_SERVER_URL / MUIN_API_KEY)")
+    raise NotReady("answer model not ready: set DEEPSA_API_KEY")
 
 
 def get_ocr():
@@ -74,6 +68,6 @@ def status():
     return {
         "search": engine.stats() if engine is not None else ("not loaded yet" if (config.BOE_PATH or config.MOJ_PATH)
                                                                else "laws files not set"),
-        "answer_model": _state["generate"] is not None or deepsa.ready() or bool(config.MODEL_URL and config.MODEL_KEY),
+        "answer_model": _state["generate"] is not None or deepsa.ready(),
         "ocr_scans": _state["ocr"] is not None or ocr.kraken_ready(),
     }

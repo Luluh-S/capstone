@@ -53,9 +53,6 @@ CHAT_MODEL = env("DEEPSA_CHAT_MODEL", "qwen/qwen3.8-27b")
 DEEPSA_MAX_PARALLEL = int(env("DEEPSA_MAX_PARALLEL", "1"))
 USE_QUERY_REWRITE = env("USE_QUERY_REWRITE", "true").lower() == "true"
 
-# Or Qwen behind your own llama-server (muin_tools/README.md). Used when DEEPSA_API_KEY is empty.
-MODEL_URL = env("MUIN_SERVER_URL")
-MODEL_KEY = env("MUIN_API_KEY")
 
 # Kraken OCR: path to the Arabic recognition model (.mlmodel). Empty = scans can't be read yet.
 KRAKEN_MODEL = data_path("KRAKEN_MODEL")
