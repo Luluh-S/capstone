@@ -1,0 +1,8 @@
+opencv-python
+pytesseract
+paddlepaddle
+paddleocr
+easyocr
+jiwer
+pandas
+matplotlib
