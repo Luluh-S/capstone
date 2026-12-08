@@ -8,6 +8,7 @@ Tests (or another setup) can plug their own:
     models.set_generate(fn)     fn(messages, max_tokens) -> text
     models.set_ocr(fn)          fn(file_bytes, file_name) -> text
 """
+import time
 import threading
 
 from . import config, deepsa, ocr
@@ -78,11 +79,15 @@ def remote_ocr(data, name=""):
         path = os.path.join(tmp, "scan" + suffix)
         with open(path, "wb") as f:
             f.write(data)
-        try:
-            return _space().predict(handle_file(path), api_name="/read") or ""
-        except Exception as e:  # asleep, out of GPU quota, bad token...
-            _state["space"] = None
-            raise ocr.OcrNotReady(f"the OCR Space did not answer: {type(e).__name__}")
+        # the first call after a restart can fail while the connection is made: try once more with a new one
+        for attempt in (1, 2):
+            try:
+                return _space().predict(handle_file(path), api_name="/read") or ""
+            except Exception as e:  # asleep, out of GPU quota, bad token...
+                _state["space"] = None
+                if attempt == 2:
+                    raise ocr.OcrNotReady(f"the OCR Space did not answer: {type(e).__name__}")
+                time.sleep(2)
 
 
 def get_ocr():
