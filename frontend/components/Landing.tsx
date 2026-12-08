@@ -38,6 +38,11 @@ function saveLang(lang: Lang) {
   }
 }
 
+// email links (confirm account, reset password) come back to the site root with the login in the hash: pass it on to the chat
+if (typeof window !== "undefined" && /access_token=|error=/.test(window.location.hash)) {
+  window.location.replace("/chat/" + window.location.hash);
+}
+
 const fine = () => typeof window !== "undefined" && matchMedia("(hover: hover)").matches && !reduced();
 
 /** pointer handlers that pull an element a little toward the cursor */
@@ -153,7 +158,7 @@ export default function Landing() {
             </h1>
             <p className="hx-sub">{t.sub}</p>
             <div className="hx-ctas">
-              <a className="lp-btn pri" href="/chat" {...magnet}>
+              <a className="lp-btn pri" href="/chat/" {...magnet}>
                 {t.ctaAsk}
                 <Icon name="chev" className="dir" />
               </a>
@@ -269,7 +274,7 @@ function Nav({ t, lang, onLang, go, root }: { t: LT; lang: Lang; onLang: (l: Lan
         </nav>
         <div className="lp-nav-end">
           <LangSwitch value={lang} onChange={onLang} />
-          <a className="lp-btn pri sm" href="/chat" {...magnet}>
+          <a className="lp-btn pri sm" href="/chat/" {...magnet}>
             {t.start}
           </a>
         </div>
@@ -285,7 +290,7 @@ function End({ t }: { t: LT }) {
   const form = useRef<HTMLFormElement>(null);
   const send = (text: string) => {
     handOff(text, form.current);
-    router.push("/chat");
+    router.push("/chat/");
   };
   return (
     <section className="end" id="ask">

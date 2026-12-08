@@ -3,8 +3,10 @@ import { useEffect, useLayoutEffect, useRef } from "react";
 import { useStore, chatOf } from "@/lib/store";
 import { useApp } from "./MueenApp";
 import { Icon } from "./Icons";
-import { flip } from "@/lib/motion";
+import { flip, springs, reduced } from "@/lib/motion";
 import AskBar from "./AskBar";
+import LangSwitch from "./LangSwitch";
+import { FLIP } from "./landing/handoff";
 import { UserMessage, AssistantMessage } from "./Messages";
 
 const SUGS = {
@@ -27,7 +29,7 @@ export default function Stage() {
   // FLIP the Ask Bar between the centre (home) and the bottom (chat)
   useLayoutEffect(() => {
     if (!dock.current) return;
-    if (lastMode.current !== mode && lastRect.current) flip(dock.current, lastRect.current, 1.1);
+    if (lastMode.current !== mode && lastRect.current && !flyIn(dock.current)) flip(dock.current, lastRect.current, 1.1);
     lastMode.current = mode;
     lastRect.current = dock.current.getBoundingClientRect();
   });
@@ -135,20 +137,30 @@ export default function Stage() {
   );
 }
 
-function LangSwitch({ value, onChange }: { value: "ar" | "en"; onChange: (l: "ar" | "en") => void }) {
-  const opts: ["ar" | "en", string][] = [
-    ["ar", "ع"],
-    ["en", "EN"],
-  ];
-  const i = opts.findIndex((o) => o[0] === value);
-  return (
-    <div className="seg" role="radiogroup" aria-label="Language">
-      <span className="pill" style={{ insetInlineStart: 3 + i * 40, width: 40 }} />
-      {opts.map(([v, l]) => (
-        <button key={v} role="radio" aria-checked={v === value} className={v === value ? "on" : ""} onClick={() => onChange(v)}>
-          {l}
-        </button>
-      ))}
-    </div>
+/**
+ * A question asked on the landing page arrives with where its ask box was on screen (mueen.flip).
+ * The Ask Bar flies from that spot to its place in the chat. Returns true when it ran.
+ */
+function flyIn(el: HTMLElement) {
+  let from: { top: number; left: number; width: number; height: number } | null = null;
+  try {
+    const raw = sessionStorage.getItem(FLIP);
+    sessionStorage.removeItem(FLIP);
+    from = raw ? JSON.parse(raw) : null;
+  } catch {
+    return false;
+  }
+  if (!from || reduced()) return false;
+  const bar = (el.querySelector(".bar") as HTMLElement) ?? el;
+  const to = bar.getBoundingClientRect();
+  if (!to.width) return false;
+  const { calm } = springs();
+  bar.animate(
+    [
+      { transformOrigin: "0 0", transform: `translate(${from.left - to.left}px, ${from.top - to.top}px) scale(${from.width / to.width}, ${from.height / to.height})`, opacity: 0.4 },
+      { transformOrigin: "0 0", transform: "none", opacity: 1 },
+    ],
+    { duration: calm.duration * 1.5, easing: calm.easing },
   );
+  return true;
 }

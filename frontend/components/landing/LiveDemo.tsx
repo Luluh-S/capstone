@@ -113,7 +113,7 @@ export default function LiveDemo({ t, lang }: { t: LT; lang: "ar" | "en" }) {
     if (!RAG_URL) {
       // no server: let the app answer it (demo mode there), flying the ask bar across
       handOff(question, askRef.current);
-      router.push("/chat");
+      router.push("/chat/");
       return;
     }
     ctrl.current?.abort();

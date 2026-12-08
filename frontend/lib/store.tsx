@@ -3,7 +3,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useState, t
 import type { Chat, State } from "./types";
 import { DICT, type T } from "./i18n";
 
-const KEY = "mueen.web.v1";
+export const KEY = "mueen.web.v1";
 
 export const fresh = (): State => ({
   v: 1,

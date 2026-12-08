@@ -143,7 +143,7 @@ Where it plugs in:
 ## Project layout
 
 ```
-app/            layout.tsx (fonts, RTL), page.tsx, globals.css (all styles and design tokens)
+app/            layout.tsx (fonts, RTL), page.tsx (landing page), chat/page.tsx (the app), globals.css, landing.css
 components/
   MueenApp.tsx  app state wiring: send / stop / regenerate, cases, files, drag-and-drop
   Sidebar.tsx   cases (folders → chats + files), recent chats, search, account menu

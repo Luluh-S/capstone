@@ -8,6 +8,7 @@ import { askRAG, refreshSession, signOut, sync, tokenUser, ApiError, DEMO, type 
 import { putBlob, getBlob, delBlob, clearBlobs, MAX_FILE } from "@/lib/files";
 import Sidebar from "./Sidebar";
 import Stage from "./Stage";
+import { PENDING } from "./landing/handoff";
 import { SourceDrawer } from "./SourceDrawer";
 import { AuthDialog, SettingsDialog, CaseDialog, RenameDialog, MoveDialog, PreviewDialog } from "./Dialogs";
 
@@ -170,7 +171,7 @@ function Shell() {
     })();
   }, [s.auth]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  // first visit: welcome popup (sign in / continue as guest)
+  // first visit: welcome popup (sign in / continue as guest), or send the question typed on the landing page
   useEffect(() => {
     if (!ready) return;
     // back from the "confirm your email" link: Supabase puts the session (or an error) in the address hash
@@ -197,7 +198,15 @@ function Shell() {
       ui.toast(t.linkExpired);
       return;
     }
-    if (!s.auth) setDialog({ kind: "auth", step: "welcome" });
+    let pending: string | null = null;
+    try {
+      pending = sessionStorage.getItem(PENDING);
+      sessionStorage.removeItem(PENDING);
+    } catch {
+      /* ignore */
+    }
+    if (pending) setTimeout(() => sendRef.current(pending!, null), 0);
+    else if (!s.auth) setDialog({ kind: "auth", step: "welcome" });
   }, [ready]); // eslint-disable-line react-hooks/exhaustive-deps
   // an email link pasted into this already open tab only changes the hash: load it like a fresh visit
   useEffect(() => {
@@ -334,6 +343,9 @@ function Shell() {
     },
     [busy, files, set, run, t],
   );
+
+  const sendRef = useRef(send);
+  sendRef.current = send;
 
   const stop = useCallback(() => ctrl.current?.abort(), []);
 

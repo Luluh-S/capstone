@@ -41,7 +41,8 @@ const ar = {
   st_search: "أبحث في الأنظمة السعودية",
   st_rank: "أرتّب المواد الأقرب",
   st_write: "أكتب الجواب من المواد",
-  traced: (n: number, r: number) => `بحثتُ في ${n} مواد${r ? ` · ${r} صياغات` : ""}`,
+  traced: (n: number, r: number) =>
+    `بحثتُ في ${n === 1 ? "مادة واحدة" : n === 2 ? "مادتين" : n <= 10 ? `${n} مواد` : `${n} مادة`}${r ? ` · ${r === 1 ? "صياغة واحدة" : r === 2 ? "صياغتين" : `${r} صياغات`}` : ""}`,
   sources: "المصادر",
   boe: "هيئة الخبراء",
   boeFull: "هيئة الخبراء بمجلس الوزراء",
@@ -208,7 +209,7 @@ const en: Dict = {
   st_search: "Searching Saudi laws",
   st_rank: "Ranking the closest articles",
   st_write: "Writing the answer from the articles",
-  traced: (n: number, r: number) => `Searched ${n} articles${r ? ` · ${r} rewrites` : ""}`,
+  traced: (n: number, r: number) => `Searched ${n} ${n === 1 ? "article" : "articles"}${r ? ` · ${r} ${r === 1 ? "rewrite" : "rewrites"}` : ""}`,
   sources: "Sources",
   boe: "Bureau of Experts",
   boeFull: "Bureau of Experts at the Council of Ministers",

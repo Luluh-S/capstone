@@ -16,5 +16,3 @@ out/
 # local test output and archives
 *.zip
 .claude/
-# notebooks are kept outside this branch
-*.ipynb
