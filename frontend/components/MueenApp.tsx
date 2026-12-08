@@ -340,7 +340,8 @@ function Shell() {
       });
       setFiles([]);
       // run after the state above is applied
-      setTimeout(() => run(chatId!, aId, question || t.t_case, tool, sendFiles), 0);
+      // a file with no question: the OCR tool shows the file's text, other tools get a default question
+      setTimeout(() => run(chatId!, aId, question || (tool === "ocr" ? "" : t.t_case), tool, sendFiles), 0);
       return true;
     },
     [busy, files, set, run, t],
