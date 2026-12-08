@@ -17,6 +17,7 @@ from muin_tools.remote import LeakError, find_leaks
 from muin_tools.text_utils import article_key, lawyer_article_key, normalize
 
 from . import config, models
+from .memo_pdf import build_pdf
 
 _lock = threading.Lock()
 _data = {}
@@ -87,4 +88,5 @@ def draft(memo_type, case):
     out = io.BytesIO()
     build_docx(result).save(out)
     result["docx"] = base64.b64encode(out.getvalue()).decode()
+    result["pdf"] = base64.b64encode(build_pdf(result)).decode()
     return result

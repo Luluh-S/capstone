@@ -18,7 +18,7 @@ The commands below use the Azure CLI (https://aka.ms/installazurecliwindows). Si
 
 ## Updating the backend
 
-1. Zip these from `backend/`: `app/`, `data/`, `models/`, `muin_tools/`, `requirements.txt`.
+1. Zip these from `backend/`: `app/`, `data/`, `fonts/`, `models/`, `muin_tools/`, `requirements.txt`.
    Leave out `.env` and `tests/`.
 2. Upload it:
 

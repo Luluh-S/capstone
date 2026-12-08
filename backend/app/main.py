@@ -631,36 +631,39 @@ def ocr_app(file: UploadFile = File(...), user: User | None = Depends(optional_u
 
 # ---------- memos ----------
 
+NAME = r"^[^0-9٠-٩<>{}\[\]@#$%^*=+|\~`]*$"   # names have no digits or symbols
+
+
 class MemoParty(BaseModel):
-    role: str = Field(min_length=1, max_length=60)
-    name: str = Field(min_length=1, max_length=200)
-    id: str = Field(default="", max_length=40)
+    role: str = Field(min_length=1, max_length=60, pattern=NAME)
+    name: str = Field(min_length=1, max_length=200, pattern=NAME)
+    id: str = Field(default="", pattern=r"^(\d{10})?$")   # national ID, iqama or commercial register
     address: str = Field(default="", max_length=300)
-    agent: str = Field(default="", max_length=200)
+    agent: str = Field(default="", max_length=200, pattern=NAME)
 
 
 class MemoJudgment(BaseModel):
-    number: str = Field(default="", max_length=40)
-    date: str = Field(default="", max_length=40)
+    number: str = Field(default="", pattern=r"^\d{0,20}$")
+    date: str = Field(default="", pattern=r"^(1[34]\d\d/(0?[1-9]|1[0-2])/(0?[1-9]|[12]\d|30))?$")   # Hijri
     court: str = Field(default="", max_length=200)
 
 
 class MemoJoinder(BaseModel):
-    name: str = Field(default="", max_length=200)
+    name: str = Field(default="", max_length=200, pattern=NAME)
     address: str = Field(default="", max_length=300)
 
 
 class MemoCase(BaseModel):
     court: str = Field(default="", max_length=200)
     circuit: str = Field(default="", max_length=200)
-    case_number: str = Field(default="", max_length=40)
+    case_number: str = Field(default="", pattern=r"^\d{0,20}$")
     parties: list[MemoParty] = Field(default_factory=list, max_length=10)
     judgment: MemoJudgment = Field(default_factory=MemoJudgment)
     joinder: MemoJoinder | None = None
     facts: str = Field(min_length=20, max_length=8000)
     points: str = Field(default="", max_length=4000)
     requests: list[str] = Field(default_factory=list, max_length=15)
-    lawyer: str = Field(default="", max_length=200)
+    lawyer: str = Field(default="", max_length=200, pattern=NAME)
     filing_date: str = Field(default="", max_length=40)
     delivered_date: str | None = Field(default=None, pattern=r"^\d{4}-\d{2}-\d{2}$")
     commercial: bool = False

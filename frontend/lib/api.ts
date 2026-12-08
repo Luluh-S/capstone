@@ -169,7 +169,7 @@ export interface MemoCase {
   facts: string; points?: string; lawyer?: string; delivered_date?: string | null; commercial?: boolean;
 }
 export interface MemoDraft {
-  name: string; text: string; todo: string[]; docx: string; // docx = the Word file, base64
+  name: string; text: string; todo: string[]; docx: string; pdf: string; // the Word and PDF files, base64
   sections: { title: string; writer: "form" | "model" | "lawyer"; text: string; sources?: string[] }[];
   check: { ok: boolean; problems: string[]; warnings: string[] };
 }

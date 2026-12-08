@@ -16,3 +16,5 @@ pillow>=10
 # Kraken OCR for scanned files (loaded only when a scan is read). Remove this line to run without OCR.
 kraken>=7.0
 gradio_client>=1.3
+fpdf2>=2.8
+uharfbuzz>=0.40

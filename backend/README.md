@@ -10,7 +10,7 @@ with Kraken.
 | Search | [app/engine.py](app/engine.py): BM25 + alEmbedding merged with RRF, the same setup as our RAG notebook. Repealed articles are never used as sources |
 | Answers | Qwen on deep.sa. Greetings and off-topic messages get a short reply without searching. Names, IDs, phone numbers and IBANs are masked before anything is sent |
 | Files | PDF, Word and txt are read directly; scans go through Kraken ([app/ocr.py](app/ocr.py)), here or on the OCR Space when `OCR_URL` is set ([../ocr_service](../ocr_service/README.md)) |
-| Memos | [muin_tools](muin_tools/README.md) drafts a memo, checks it (citations, repealed articles, deadlines) and exports it to Word, so a lawyer can attach it |
+| Memos | [muin_tools](muin_tools/README.md) drafts a memo, checks it (citations, repealed articles, deadlines) and exports it to Word, and [app/memo_pdf.py](app/memo_pdf.py) makes the PDF (the site font in [fonts/](fonts/), no LibreOffice needed) |
 | Privacy | Row Level Security on every table. The API uses the signed-in user's token, never the `service_role` key |
 
 ## Running it
@@ -55,7 +55,7 @@ It only embeds what's missing, and if deep.sa stops it halfway you can run it ag
 | `GET /sync`, `PUT/PATCH/DELETE /chats/{id}`, `POST/PATCH/DELETE /cases/{id}` | The user's chats and cases |
 | `POST /ocr`, `/cases/{id}/documents` | Reading files |
 | `POST /cases/{id}/deadlines`, `GET /reminders` | Appeal deadlines and reminders |
-| `GET /memos/types`, `POST /memos/draft` | Draft a memo with muin_tools: the parts, the check, and the Word file |
+| `GET /memos/types`, `POST /memos/draft` | Draft a memo with muin_tools: the parts, the check, and the Word and PDF files |
 
 ## Tests
 
