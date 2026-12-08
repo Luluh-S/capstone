@@ -33,6 +33,7 @@ http://127.0.0.1:8000/docs lists the endpoints, and http://127.0.0.1:8000/health
 | `KRAKEN_MODEL` | `models/arabic_best.mlmodel` |
 | `ALLOW_GUESTS` | `true` lets people ask without signing in |
 | `OCR_URL`, `OCR_TOKEN` | Optional. The OCR Space id (`luluh1234/muin-ocr`) and a Hugging Face **Read** token. Leave empty to run Kraken here |
+| `ANTHROPIC_API_KEY` | Optional. Backup reader for scans: Claude Sonnet 5.5 reads a scan when Kraken fails, finds no text, or is unsure of most words. The image is sent as is (it can't be masked first). Leave empty for no backup |
 
 ### Search vectors
 

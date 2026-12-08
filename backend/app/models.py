@@ -1,4 +1,4 @@
-"""The model slots: search (engine), answer model (Qwen), OCR (Kraken, here or on the OCR Space).
+"""The model slots: search (engine), answer model (Qwen), OCR (Kraken, here or on the OCR Space; Claude as backup).
 
 None has to be ready for the backend to start. A slot that is not ready makes its endpoint
 answer 503 with the reason, and /health shows which slots are ready.
@@ -90,11 +90,92 @@ def remote_ocr(data, name=""):
                 time.sleep(2)
 
 
+CLAUDE_PROMPT = ("Copy all the text in this file exactly as written, in its original language and line order. "
+                 "Do not translate, explain or add anything. If there is no text, answer with nothing.")
+
+
+def _claude():
+    if _state.get("claude") is None:
+        import anthropic
+        _state["claude"] = anthropic.Anthropic(api_key=config.ANTHROPIC_API_KEY)
+    return _state["claude"]
+
+
+def _claude_file(data, kind):
+    """The file as a Claude content block. Images become PNG (or JPEG if large), at most 2000 px on a side."""
+    import base64
+    import io
+    if kind == "pdf":
+        return {"type": "document",
+                "source": {"type": "base64", "media_type": "application/pdf", "data": base64.b64encode(data).decode()}}
+    from PIL import Image
+    image = Image.open(io.BytesIO(data)).convert("RGB")
+    image.thumbnail((2000, 2000))
+    out, media = io.BytesIO(), "image/png"
+    image.save(out, "PNG")
+    if out.tell() > 4_500_000:   # the API takes images up to 5 MB
+        out, media = io.BytesIO(), "image/jpeg"
+        image.save(out, "JPEG", quality=90)
+    return {"type": "image", "source": {"type": "base64", "media_type": media, "data": base64.b64encode(out.getvalue()).decode()}}
+
+
+def claude_ocr(data, name=""):
+    """Reads a scan or PDF with Claude. Raises OcrNotReady when it can't."""
+    import anthropic
+    kind = ocr.kind_of(data, name)
+    try:
+        response = _claude().beta.messages.create(
+            model=config.CLAUDE_OCR_MODEL,
+            max_tokens=16000,
+            output_config={"effort": "low"},
+            betas=["server-side-fallback-2026-07-01"],
+            fallbacks="default",
+            messages=[{"role": "user", "content": [_claude_file(data, kind), {"type": "text", "text": CLAUDE_PROMPT}]}],
+        )
+    except anthropic.APIStatusError as e:
+        raise ocr.OcrNotReady(f"Claude did not read the file: {e.status_code}")
+    except anthropic.APIConnectionError:
+        raise ocr.OcrNotReady("Claude could not be reached")
+    if response.stop_reason == "refusal":
+        raise ocr.OcrNotReady("Claude declined to read the file")
+    return "".join(block.text for block in response.content if block.type == "text").strip()
+
+
+def _weak(text):
+    """True when Kraken found no text, or was unsure of most of the words (eg a dark screenshot)."""
+    words = text.split()
+    if len(words) < 3:
+        return True
+    unsure = text.count("[[")
+    return unsure * 2 > len(words)
+
+
+def with_backup(main):
+    """Kraken first. Claude reads scans when Kraken fails or its text is weak."""
+    def read(data, name=""):
+        if ocr.kind_of(data, name) not in ("image", "pdf"):
+            return main(data, name)
+        try:
+            text, error = main(data, name), None
+        except ocr.OcrNotReady as e:
+            text, error = "", e
+        if not _weak(text):
+            return text
+        try:
+            return claude_ocr(data, name) or text
+        except ocr.OcrNotReady:
+            if error and not text:
+                raise error
+            return text
+    return read
+
+
 def get_ocr():
     """fn(file_bytes, file_name) -> text. Text PDFs and Word files work even without Kraken."""
     if _state["ocr"]:
         return _state["ocr"]
-    return remote_ocr if config.OCR_URL else ocr.extract_text
+    main = remote_ocr if config.OCR_URL else ocr.extract_text
+    return with_backup(main) if config.ANTHROPIC_API_KEY else main
 
 
 def status():
@@ -103,5 +184,5 @@ def status():
         "search": engine.stats() if engine is not None else ("not loaded yet" if (config.BOE_PATH or config.MOJ_PATH)
                                                                else "laws files not set"),
         "answer_model": _state["generate"] is not None or deepsa.ready(),
-        "ocr_scans": _state["ocr"] is not None or bool(config.OCR_URL) or ocr.kraken_ready(),
+        "ocr_scans": _state["ocr"] is not None or bool(config.OCR_URL or config.ANTHROPIC_API_KEY) or ocr.kraken_ready(),
     }

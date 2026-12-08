@@ -33,7 +33,7 @@ The commands below use the Azure CLI (https://aka.ms/installazurecliwindows). Si
 App settings: `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `DEEPSA_API_KEY`, `MUIN_BOE_PATH`, `MUIN_MOJ_PATH`,
 `MUIN_DATA_DIR`, `DEEPSA_CHAT_MODEL`, `USE_QUERY_REWRITE`, `KRAKEN_MODEL`, `ALLOW_GUESTS=true`,
 `SCM_DO_BUILD_DURING_DEPLOYMENT=true`, `CORS_ORIGINS=https://muinweb.z1.web.core.windows.net,http://localhost:3000`,
-`OCR_URL` and `OCR_TOKEN`.
+`OCR_URL`, `OCR_TOKEN` and `ANTHROPIC_API_KEY` (optional: Claude reads scans Kraken can't).
 
 Start command: `gunicorn -k uvicorn.workers.UvicornWorker -w 1 --timeout 600 -b 0.0.0.0:8000 app.main:app`
 

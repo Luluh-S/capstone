@@ -60,6 +60,10 @@ KRAKEN_MODEL = data_path("KRAKEN_MODEL")
 # OCR_TOKEN is a Hugging Face access token that can read the Space.
 OCR_URL = env("OCR_URL").rstrip("/")
 OCR_TOKEN = env("OCR_TOKEN")
+# Backup reader for scans: when Kraken fails, finds no text, or is unsure of most words, Claude reads the file.
+# Empty = no backup.
+ANTHROPIC_API_KEY = env("ANTHROPIC_API_KEY")
+CLAUDE_OCR_MODEL = env("CLAUDE_OCR_MODEL", "claude-sonnet-5-5")
 
 # false = /ask and /ocr need a login (they cost API calls). true = anyone with the site can ask.
 ALLOW_GUESTS = env("ALLOW_GUESTS", "false").lower() == "true"
