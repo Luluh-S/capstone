@@ -31,3 +31,7 @@ npm run dev
 ```
 
 Then open http://localhost:3000. More details are in each folder's README.
+
+## Local trained Arabic OCR integration
+
+[capstone_web/](capstone_web/README.md) contains the separately tested local OCR interface and API, with page segmentation, editable original text and optional ASL correction. It preserves the existing application above; it does not replace the deployed backend or connect its RAG service. Model weights, datasets and run artifacts are not included. See the local setup requirements before starting it.

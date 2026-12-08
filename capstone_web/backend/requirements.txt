@@ -1,0 +1,8 @@
+# The web API's own packages. Installed next to the OCR packages, never into .venv:
+#   pip install --target <drive>/cache/pydeps-web -r capstone_web/backend/requirements.txt
+# kraken, PyTorch and Pillow come from ocr_training/requirements.txt (<drive>/cache/pydeps-ocr) and .venv.
+fastapi==0.165.2
+httpx2==2.18.1
+pypdfium2==5.15.2
+python-multipart==0.0.34
+uvicorn==0.56.0

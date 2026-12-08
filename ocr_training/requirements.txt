@@ -1,0 +1,4 @@
+# Installed with: pip install --target <root>/cache/pydeps-ocr -r ocr_training/requirements.txt (see README.md)
+# Importable only with PYTHONPATH=<root>/cache/pydeps-ocr; never installed into .venv.
+kraken==7.2
+optuna==5.1.0

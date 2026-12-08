@@ -16,3 +16,19 @@ out/
 # local test output and archives
 *.zip
 .claude/
+
+# Local OCR artifacts and environments
+capstone_web/.run/
+**/__pycache__/
+*.pyc
+.venv/
+**/node_modules/
+**/.next/
+*.tsbuildinfo
+.env
+.env.*
+!.env.example
+*.gguf
+*.safetensors
+*.mlmodel
+.DS_Store
