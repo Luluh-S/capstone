@@ -7,8 +7,9 @@ You can attach documents (scans too), keep your cases, and come back to your cha
 | Folder | What's inside |
 |---|---|
 | [frontend/](frontend/) | The website (Next.js, Arabic and English) |
-| [backend/](backend/) | The API: accounts (Supabase), search and answers (deep.sa), OCR (Kraken), cases and deadlines |
+| [backend/](backend/) | The API: accounts (Supabase), search and answers (deep.sa), OCR (Kraken), cases, deadlines and memos |
 | [backend/muin_tools/](backend/muin_tools/) | Small helpers the API uses: masking names, deadlines, Hijri dates |
+| [ocr_service/](ocr_service/) | The OCR on a private Hugging Face Space (free GPU), which the hosted API sends scans to |
 | [docs/AZURE.md](docs/AZURE.md) | How the site is hosted on Azure |
 
 ## Running it locally

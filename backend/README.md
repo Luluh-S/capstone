@@ -9,7 +9,7 @@ with Kraken.
 | Database | Supabase Postgres: `profiles`, `cases`, `chats`, `messages`, `documents`, `events`, `audit_log` ([schema.sql](schema.sql), then [migrations/](migrations/)) |
 | Search | [app/engine.py](app/engine.py): BM25 + alEmbedding merged with RRF, the same setup as our RAG notebook. Repealed articles are never used as sources |
 | Answers | Qwen on deep.sa. Greetings and off-topic messages get a short reply without searching. Names, IDs, phone numbers and IBANs are masked before anything is sent |
-| Files | PDF, Word and txt are read directly; scans go through Kraken ([app/ocr.py](app/ocr.py)) |
+| Files | PDF, Word and txt are read directly; scans go through Kraken ([app/ocr.py](app/ocr.py)), here or on the OCR Space when `OCR_URL` is set ([../ocr_service](../ocr_service/README.md)) |
 | Memos | [muin_tools](muin_tools/README.md) drafts a memo, checks it (citations, repealed articles, deadlines) and exports it to Word, so a lawyer can attach it |
 | Privacy | Row Level Security on every table. The API uses the signed-in user's token, never the `service_role` key |
 
@@ -32,6 +32,7 @@ http://127.0.0.1:8000/docs lists the endpoints, and http://127.0.0.1:8000/health
 | `DEEPSA_API_KEY` | The deep.sa key. Without it there are no answers and search is BM25 only |
 | `KRAKEN_MODEL` | `models/arabic_best.mlmodel` |
 | `ALLOW_GUESTS` | `true` lets people ask without signing in |
+| `OCR_URL`, `OCR_TOKEN` | Optional. The OCR Space id (`luluh1234/muin-ocr`) and a Hugging Face **Read** token. Leave empty to run Kraken here |
 
 ### Search vectors
 

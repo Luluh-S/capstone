@@ -9,7 +9,9 @@ Both are in the resource group `muin-rg` in UAE North. Azure for Students only a
 (`uaenorth`, `polandcentral`, `centralindia`, `switzerlandnorth`, `italynorth`), and Static Web Apps isn't
 available in any of them, which is why the website is a Storage static site.
 
-Supabase still holds the database and accounts, and deep.sa runs the models, so no GPU is needed.
+Supabase still holds the database and accounts, and deep.sa runs the models. Kraken is too slow on the B1 plan
+(a scan takes longer than Azure's 230 second limit), so scans are read on a free, private Hugging Face Space
+with a GPU: see [OCR on Hugging Face](#ocr-on-hugging-face).
 
 The commands below use the Azure CLI (https://aka.ms/installazurecliwindows). Sign in once with
 `az login --use-device-code`.
@@ -30,9 +32,40 @@ The commands below use the Azure CLI (https://aka.ms/installazurecliwindows). Si
 
 App settings: `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `DEEPSA_API_KEY`, `MUIN_BOE_PATH`, `MUIN_MOJ_PATH`,
 `MUIN_DATA_DIR`, `DEEPSA_CHAT_MODEL`, `USE_QUERY_REWRITE`, `KRAKEN_MODEL`, `ALLOW_GUESTS=true`,
-`SCM_DO_BUILD_DURING_DEPLOYMENT=true`, and `CORS_ORIGINS=https://muinweb.z1.web.core.windows.net,http://localhost:3000`.
+`SCM_DO_BUILD_DURING_DEPLOYMENT=true`, `CORS_ORIGINS=https://muinweb.z1.web.core.windows.net,http://localhost:3000`,
+`OCR_URL` and `OCR_TOKEN`.
 
 Start command: `gunicorn -k uvicorn.workers.UvicornWorker -w 1 --timeout 600 -b 0.0.0.0:8000 app.main:app`
+
+## OCR on Hugging Face
+
+| | |
+|---|---|
+| Space | https://huggingface.co/spaces/luluh1234/muin-ocr (private) |
+| Type | Gradio, ZeroGPU hardware (free) |
+| What runs there | The backend's own `app/ocr.py` and `models/arabic_best.mlmodel`, unchanged |
+
+The API sends scanned images and PDFs to the Space; Word, txt and text PDFs are still read on Azure. The website
+never talks to the Space. A scan takes 5–20 seconds (longer when the Space has been asleep), and the free GPU time
+is about 5 minutes a day. When it runs out or the Space is down, the chat says OCR isn't ready and the rest works.
+
+### Setting it up
+
+1. On Hugging Face, create a new Space: SDK **Gradio**, hardware **ZeroGPU**, visibility **Private**.
+2. Build the Space's files and upload them, keeping the README.md the Space made:
+
+   ```powershell
+   python ocr_service/make_space.py
+   ```
+
+   Then upload everything inside `ocr_service/space/` (Files → Add file → Upload files). It builds in a few minutes.
+3. Make a **Read** token: Hugging Face → Settings → Access Tokens.
+4. In the Azure Portal → `muin-api-luluh` → Environment variables, add `OCR_URL` = the Space id
+   (`luluh1234/muin-ocr`) and `OCR_TOKEN` = the token, then Apply. Do this only when no deploy is building.
+5. Check: https://muin-api-luluh.azurewebsites.net/health shows `"ocr_scans": true`, and a scan in the chat comes
+   back as text.
+
+When `ocr.py` or the model changes, run step 2 again.
 
 ## Updating the website
 

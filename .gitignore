@@ -15,6 +15,5 @@ out/
 .hypothesis/
 # local test output and archives
 *.zip
-.claude/
 # the folder made by ocr_service/make_space.py (uploaded to the Space, not kept here)
 ocr_service/space/
