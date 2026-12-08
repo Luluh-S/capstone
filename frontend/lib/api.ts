@@ -160,6 +160,22 @@ export const changePassword = (token: string, password: string, current_password
 
 export const saveName = (token: string, full_name: string) => call<{ full_name: string }>("PATCH", "/me", token, { full_name });
 
+/* ---------- memos (muin_tools memo drafting) ---------- */
+export interface MemoType { key: string; name: string; stage: string; filed_by: string; judgment: boolean; joinder: boolean; deadline: boolean }
+export interface MemoParty { role: string; name: string; id?: string; agent?: string }
+export interface MemoCase {
+  court?: string; case_number?: string; parties: MemoParty[];
+  judgment?: { number?: string; date?: string; court?: string }; joinder?: { name: string } | null;
+  facts: string; points?: string; lawyer?: string; delivered_date?: string | null; commercial?: boolean;
+}
+export interface MemoDraft {
+  name: string; text: string; todo: string[]; docx: string; // docx = the Word file, base64
+  sections: { title: string; writer: "form" | "model" | "lawyer"; text: string; sources?: string[] }[];
+  check: { ok: boolean; problems: string[]; warnings: string[] };
+}
+export const memoTypes = (token = "") => call<MemoType[]>("GET", "/memos/types", token);
+export const draftMemo = (memo_type: string, c: MemoCase, token = "") => call<MemoDraft>("POST", "/memos/draft", token, { memo_type, case: c });
+
 export class OcrNotReady extends Error {}
 
 export async function runOCR(file: File, signal?: AbortSignal, token?: string): Promise<string> {

@@ -20,7 +20,7 @@ from muin_tools.masking import mask, unmask
 from muin_tools.reminders import appeal_event, due_reminders
 from muin_tools.remote import LeakError, find_leaks
 
-from . import config, engine as rag, models
+from . import config, engine as rag, memos, models
 from .deepsa import DeepSAError
 from .ocr import OcrNotReady
 from .supa import Supabase, SupabaseError
@@ -627,6 +627,71 @@ def ocr_app(file: UploadFile = File(...), user: User | None = Depends(optional_u
     if user:
         audit(db, user, "ocr", None, f"chars={len(text)}")
     return {"text": text}
+
+
+# ---------- memos ----------
+
+class MemoParty(BaseModel):
+    role: str = Field(min_length=1, max_length=60)
+    name: str = Field(min_length=1, max_length=200)
+    id: str = Field(default="", max_length=40)
+    address: str = Field(default="", max_length=300)
+    agent: str = Field(default="", max_length=200)
+
+
+class MemoJudgment(BaseModel):
+    number: str = Field(default="", max_length=40)
+    date: str = Field(default="", max_length=40)
+    court: str = Field(default="", max_length=200)
+
+
+class MemoJoinder(BaseModel):
+    name: str = Field(default="", max_length=200)
+    address: str = Field(default="", max_length=300)
+
+
+class MemoCase(BaseModel):
+    court: str = Field(default="", max_length=200)
+    circuit: str = Field(default="", max_length=200)
+    case_number: str = Field(default="", max_length=40)
+    parties: list[MemoParty] = Field(default_factory=list, max_length=10)
+    judgment: MemoJudgment = Field(default_factory=MemoJudgment)
+    joinder: MemoJoinder | None = None
+    facts: str = Field(min_length=20, max_length=8000)
+    points: str = Field(default="", max_length=4000)
+    requests: list[str] = Field(default_factory=list, max_length=15)
+    lawyer: str = Field(default="", max_length=200)
+    filing_date: str = Field(default="", max_length=40)
+    delivered_date: str | None = Field(default=None, pattern=r"^\d{4}-\d{2}-\d{2}$")
+    commercial: bool = False
+    urgent: bool = False
+
+
+class MemoRequest(BaseModel):
+    memo_type: str = Field(max_length=40)
+    case: MemoCase
+
+
+@app.get("/memos/types")
+def memo_types():
+    return memos.types()
+
+
+@app.post("/memos/draft")
+def draft_memo(body: MemoRequest, user: User | None = Depends(optional_user), db=Depends(get_db)):
+    """Draft a memo part by part; names and numbers are filled here and never sent to the model.
+    Returns the sections, the checker's problems and warnings, and the Word file (base64)."""
+    if body.memo_type not in {t["key"] for t in memos.types()}:
+        raise HTTPException(422, "unknown memo type")
+    case = body.case.model_dump()
+    case["requests"] = [r.strip() for r in case["requests"] if r.strip()]
+    try:
+        result = memos.draft(body.memo_type, case)
+    except LeakError as error:
+        raise HTTPException(422, str(error))
+    if user:
+        audit(db, user, "memo_draft", None, body.memo_type)
+    return result
 
 
 class Question(BaseModel):

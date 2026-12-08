@@ -56,6 +56,10 @@ USE_QUERY_REWRITE = env("USE_QUERY_REWRITE", "true").lower() == "true"
 
 # Kraken OCR: path to the Arabic recognition model (.mlmodel). Empty = scans can't be read yet.
 KRAKEN_MODEL = data_path("KRAKEN_MODEL")
+# Or read scans on our private Hugging Face Space (ocr_service/), which has more CPU than this server.
+# OCR_TOKEN is a Hugging Face access token that can read the Space.
+OCR_URL = env("OCR_URL").rstrip("/")
+OCR_TOKEN = env("OCR_TOKEN")
 
 # false = /ask and /ocr need a login (they cost API calls). true = anyone with the site can ask.
 ALLOW_GUESTS = env("ALLOW_GUESTS", "false").lower() == "true"

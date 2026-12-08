@@ -1,4 +1,4 @@
-"""The model slots: search (engine), answer model (Qwen), OCR (Kraken).
+"""The model slots: search (engine), answer model (Qwen), OCR (Kraken, here or on the OCR Space).
 
 None has to be ready for the backend to start. A slot that is not ready makes its endpoint
 answer 503 with the reason, and /health shows which slots are ready.
@@ -58,9 +58,38 @@ def get_generate():
     raise NotReady("answer model not ready: set DEEPSA_API_KEY")
 
 
+def _space():
+    """The OCR Space client (made once). OCR_URL is the Space's id, like "user/muin-ocr", or its URL."""
+    if _state.get("space") is None:
+        from gradio_client import Client
+        _state["space"] = Client(config.OCR_URL, token=config.OCR_TOKEN or None, verbose=False)
+    return _state["space"]
+
+
+def remote_ocr(data, name=""):
+    """Scans and PDFs go to the OCR Space (ZeroGPU); Word and txt are read here."""
+    if ocr.kind_of(data, name) not in ("image", "pdf"):
+        return ocr.extract_text(data, name)
+    import os
+    import tempfile
+    from gradio_client import handle_file
+    suffix = os.path.splitext(name or "")[1] or (".pdf" if data[:4] == b"%PDF" else ".png")
+    with tempfile.TemporaryDirectory() as tmp:
+        path = os.path.join(tmp, "scan" + suffix)
+        with open(path, "wb") as f:
+            f.write(data)
+        try:
+            return _space().predict(handle_file(path), api_name="/read") or ""
+        except Exception as e:  # asleep, out of GPU quota, bad token...
+            _state["space"] = None
+            raise ocr.OcrNotReady(f"the OCR Space did not answer: {type(e).__name__}")
+
+
 def get_ocr():
     """fn(file_bytes, file_name) -> text. Text PDFs and Word files work even without Kraken."""
-    return _state["ocr"] or ocr.extract_text
+    if _state["ocr"]:
+        return _state["ocr"]
+    return remote_ocr if config.OCR_URL else ocr.extract_text
 
 
 def status():
@@ -69,5 +98,5 @@ def status():
         "search": engine.stats() if engine is not None else ("not loaded yet" if (config.BOE_PATH or config.MOJ_PATH)
                                                                else "laws files not set"),
         "answer_model": _state["generate"] is not None or deepsa.ready(),
-        "ocr_scans": _state["ocr"] is not None or ocr.kraken_ready(),
+        "ocr_scans": _state["ocr"] is not None or bool(config.OCR_URL) or ocr.kraken_ready(),
     }

@@ -11,6 +11,7 @@ import Stage from "./Stage";
 import { PENDING } from "./landing/handoff";
 import { SourceDrawer } from "./SourceDrawer";
 import { AuthDialog, SettingsDialog, CaseDialog, RenameDialog, MoveDialog, PreviewDialog } from "./Dialogs";
+import { MemoDialog } from "./MemoDialog";
 
 export type DialogState =
   | null
@@ -19,7 +20,8 @@ export type DialogState =
   | { kind: "case"; id?: string; then?: (id: string) => void }
   | { kind: "renameChat"; id: string }
   | { kind: "move"; id: string }
-  | { kind: "preview"; id: string };
+  | { kind: "preview"; id: string }
+  | { kind: "memo" };
 
 interface AppCtx {
   busy: boolean;
@@ -567,6 +569,7 @@ function Shell() {
       <RenameDialog />
       <MoveDialog />
       <PreviewDialog />
+      <MemoDialog />
       {dragging && (
         <div className="dropzone">
           <div>

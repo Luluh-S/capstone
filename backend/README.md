@@ -54,6 +54,7 @@ It only embeds what's missing, and if deep.sa stops it halfway you can run it ag
 | `GET /sync`, `PUT/PATCH/DELETE /chats/{id}`, `POST/PATCH/DELETE /cases/{id}` | The user's chats and cases |
 | `POST /ocr`, `/cases/{id}/documents` | Reading files |
 | `POST /cases/{id}/deadlines`, `GET /reminders` | Appeal deadlines and reminders |
+| `GET /memos/types`, `POST /memos/draft` | Draft a memo with muin_tools: the parts, the check, and the Word file |
 
 ## Tests
 

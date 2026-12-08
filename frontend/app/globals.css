@@ -421,3 +421,26 @@ svg.i { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-widt
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
 }
+
+/* memo drafting */
+.dlg.memo { width: min(720px, 100%); }
+.mg { border: 0; margin: 14px 0 0; padding: 0; }
+.mg legend { font-size: 13px; font-weight: 600; color: var(--ink); padding: 0; margin-bottom: 2px; }
+.mgrid { display: grid; grid-template-columns: 1fr 1fr; column-gap: 12px; }
+.mgrid .fld { margin: 6px 0; }
+.fld.wide { grid-column: 1 / -1; }
+.fld textarea { border-radius: 13px; border: 0; box-shadow: inset 0 0 0 1px var(--line2); padding: 12px 14px; font: inherit; font-size: 15px; outline: 0; resize: vertical; min-height: 96px; }
+.fld textarea:focus { box-shadow: inset 0 0 0 1.5px var(--sky), 0 0 0 4px rgba(68, 169, 207, 0.13); }
+.fld.bad textarea { box-shadow: inset 0 0 0 1.5px var(--bad); }
+.chk { display: flex; align-items: center; gap: 8px; margin: 12px 0 4px; font-size: 14.5px; }
+.mnote { font-size: 13px; color: var(--ink2); margin: 10px 0 0; }
+.mbusy { margin-inline-end: auto; font-size: 13.5px; color: var(--ink2); align-self: center; }
+.mchk { border-radius: 14px; padding: 10px 14px; margin: 8px 0; background: #f4f7fa; font-size: 14px; }
+.mchk.bad { background: #fdf0ef; }
+.mchk.good { background: #eef8f1; }
+.mchk ul { margin: 6px 0 0; padding-inline-start: 18px; }
+.mpaper { margin-top: 12px; padding: 18px 20px; border-radius: 14px; box-shadow: inset 0 0 0 1px var(--line2); max-height: 46vh; overflow-y: auto; line-height: 1.9; }
+.mpaper h4 { margin: 14px 0 4px; font-size: 15.5px; }
+.mpaper p { margin: 0; white-space: pre-wrap; }
+.mpaper small { display: block; margin-top: 6px; color: var(--ink2); font-size: 12.5px; }
+@media (max-width: 560px) { .mgrid { grid-template-columns: 1fr; } }

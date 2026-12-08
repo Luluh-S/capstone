@@ -1,0 +1,6 @@
+# gradio and spaces are already on the Space; torch comes with kraken (the normal build, which has CUDA)
+pypdf>=4
+pypdfium2>=4
+python-docx>=1.1
+pillow>=10
+kraken>=7.0

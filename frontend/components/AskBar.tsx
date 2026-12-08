@@ -8,7 +8,7 @@ import { ACCEPT, kind } from "@/lib/files";
 import { OCR_URL } from "@/lib/api";
 import type { ToolId } from "@/lib/types";
 
-const TOOL_ICON: Record<ToolId, string> = { upload: "upload", ocr: "ocr", memo: "memo", laws: "scale", case: "files" };
+const TOOL_ICON: Record<ToolId | "draft", string> = { draft: "pen", upload: "upload", ocr: "ocr", memo: "memo", laws: "scale", case: "files" };
 
 // minimal typing for the Web Speech API
 type Rec = { lang: string; interimResults: boolean; continuous: boolean; start(): void; stop(): void; onresult: ((e: { results: ArrayLike<ArrayLike<{ transcript: string }> & { isFinal: boolean }> }) => void) | null; onend: (() => void) | null; onerror: (() => void) | null };
@@ -63,7 +63,8 @@ export default function AskBar() {
     fileIn.current.click();
   };
 
-  const tools: { id: ToolId; label: string; hint: string; badge?: string }[] = [
+  const tools: { id: ToolId | "draft"; label: string; hint: string; badge?: string }[] = [
+    { id: "draft", label: t.t_draft, hint: t.t_draft_s },
     { id: "upload", label: t.t_upload, hint: t.t_upload_s },
     { id: "ocr", label: t.t_ocr, hint: t.t_ocr_s, badge: OCR_URL ? undefined : t.soon },
     { id: "memo", label: t.t_memo, hint: t.t_memo_s },
@@ -71,7 +72,8 @@ export default function AskBar() {
     { id: "case", label: t.t_case, hint: t.t_case_s },
   ];
 
-  const choose = (id: ToolId) => {
+  const choose = (id: ToolId | "draft") => {
+    if (id === "draft") return app.open({ kind: "memo" });
     if (id === "ocr" && !OCR_URL) return ui.toast(t.ocrSoon);
     if (id === "upload") return pickFiles();
     setTool(id);
