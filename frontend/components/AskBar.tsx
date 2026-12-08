@@ -49,14 +49,6 @@ export default function AskBar() {
     setText("");
     setTool(null);
   };
-  // text read from a scan: into the box (after anything already typed), ready to edit and send
-  useEffect(() => {
-    if (!app.prefill) return;
-    const words = app.prefill.text;
-    setText((cur) => (cur.trim() ? `${cur.trim()}\n${words}` : words));
-    setTimeout(() => ta.current?.focus(), 0);
-  }, [app.prefill]); // eslint-disable-line react-hooks/exhaustive-deps
-
   // the question kept while signing in was sent
   useEffect(() => {
     if (app.draftTick) {
