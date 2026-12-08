@@ -506,7 +506,9 @@ def answer(engine, question, generate, history=(), documents='', rewrite=True):
         # the model sees the previous question too, so "explain more" stays a legal follow-up
         asked = f'السؤال السابق: {last_question}\nالرسالة الحالية: {question}' if follow_up and not documents else search_text
         rewrites = rewrite_query(asked, generate)
-        if rewrites is None:            # not a legal question: a conversational reply, no search
+        if rewrites is None and documents:
+            rewrites = ()               # an attached file is always worth reading against the laws
+        elif rewrites is None:          # not a legal question: a conversational reply, no search
             return chat_reply(question, generate, history)
         if rewrites and is_english(question):
             # an English question: the laws are Arabic, so the model's Arabic queries lead the search

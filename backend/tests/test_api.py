@@ -280,6 +280,27 @@ def test_app_ask_reads_attached_files(setup):
     assert "عقد عمل بين الطرفين" in answers(sent)[0][-1]["content"]
 
 
+def test_ocr_tool_shows_the_scan_text(setup):
+    client, db, sent = setup
+    a, _ = db.add_user("a")
+    models.set_ocr(lambda data, name: "صك حكم رقم 447001")
+    r = client.post("/ask", data={"payload": json.dumps({"question": "", "tool": "ocr"})},
+                    files=[("files", ("IMG_4857.png", b"\x89PNG....", "image/png"))], headers=auth(a))
+    assert r.status_code == 200, r.text
+    assert "صك حكم رقم 447001" in r.json()["answer"]            # the text itself, not a summary
+    assert answers(sent) == []                                  # nothing sent to the model
+
+
+def test_ocr_tool_with_a_question_answers_it(setup):
+    client, db, sent = setup
+    a, _ = db.add_user("a")
+    models.set_ocr(lambda data, name: "عقد عمل بين الطرفين")
+    r = client.post("/ask", data={"payload": json.dumps({"question": "ما حقوق العامل هنا؟", "tool": "ocr"})},
+                    files=[("files", ("scan.png", b"\x89PNG....", "image/png"))], headers=auth(a))
+    assert r.status_code == 200, r.text
+    assert "عقد عمل بين الطرفين" in answers(sent)[0][-1]["content"]
+
+
 def test_app_ocr_endpoint(setup):
     client, db, _ = setup
     a, _ = db.add_user("a")
@@ -521,6 +542,21 @@ def test_off_topic_message_gets_a_chat_reply_not_a_search(engine):
         return "أنا متخصص في الأنظمة السعودية، اسألني عن نظام أو مادة."
     r = answer(engine, "احكي لي نكتة", generate)
     assert r["sources"] == [] and "الأنظمة السعودية" in r["answer"] and len(calls) == 2
+
+
+def test_an_attached_document_is_never_dropped_for_a_chat_reply(engine):
+    # the model calls the request "not legal", but there is a document: it is still read with the laws
+    from app.engine import answer
+    seen = []
+
+    def generate(messages, n):
+        if "استعلامات بحث" in messages[0]["content"]:
+            return "NOT_LEGAL"
+        seen.append(messages[-1]["content"])
+        return "ملخص الوثيقة"
+    r = answer(engine, "لخّص الوثائق المرفقة", generate, documents="عقد عمل بين الطرفين والأجر الشهري")
+    assert r["answer"] == "ملخص الوثيقة"
+    assert any("عقد عمل بين الطرفين" in m for m in seen)
 
 
 def test_off_topic_explained_by_the_model_instead_of_not_legal(engine):

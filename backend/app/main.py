@@ -598,6 +598,14 @@ def ask_app(payload: str = Form(...), files: list[UploadFile] = File(default=[])
             texts.append(f"[{file.filename}]\n{text.strip()}")
 
     question = p.question.strip()
+    if p.tool == "ocr" and not question and (files or p.ocr_text):
+        # "extract the text": the lawyer gets the text itself; a question about it goes on to the model
+        answer = "\n\n".join(texts) or "لم أجد نصًا في الملف. جرّب صورة أوضح أو بدقة أعلى."
+        result = {"answer": answer, "sources": [], "warnings": notes, "rewrites": [], "not_found": False}
+        result["saved"] = save_turn(db, user, p, "استخراج النص من " + "، ".join(f.filename or "الملف" for f in files), result)
+        if user:
+            audit(db, user, "ocr", None, f"files={len(files)} chars={len(answer)}")
+        return result
     if p.tool in TOOL_QUESTIONS and texts:
         question = f"{TOOL_QUESTIONS[p.tool]}\n{question}".strip()
     elif not question and texts:
